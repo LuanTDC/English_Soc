@@ -246,17 +246,15 @@ function utter(text,keep){
 }
 let seq=0;
 function say(text){seq++;return utter(text)}
-const spoken=it=>it.L?`${it.L}. ${it.L} is for ${it.ex}.`:it.w;
-/* đọc từ, rồi phát tiếng kêu / tiếng còi và câu "The cat says meow" */
+const spoken=it=>it.L||it.w;
+/* chỉ đọc đúng từ; xe cộ có thêm tiếng còi ngắn sau khi đọc xong */
 function present(it){
  const my=++seq,u=utter(spoken(it));
- if(!it.s&&!it.fx)return;
+ if(!it.fx)return;
  let done=false;
- const next=()=>{if(done||my!==seq)return;done=true;if(cfg.sfx===false)return;
-  if(it.fx)sfx(it.fx);
-  setTimeout(()=>{if(my===seq&&it.s)utter(it.s,true)},it.fx?(it.fx==='siren'?1800:900):150)};
+ const next=()=>{if(done||my!==seq)return;done=true;sfx(it.fx)};
  if(u)u.onend=next;
- setTimeout(next,2600);
+ setTimeout(next,2000);
 }
 function question(it){
  const t=it.t;
@@ -308,7 +306,7 @@ function learn(t,i){
  app.innerHTML=`<div class="bar"><button class="pill hold" id="back" aria-label="Giữ để về trang chủ"><span class="fill"></span><span>🏠</span></button>
   <h1>${t.ic} ${t.name}</h1><button class="pill" id="play" aria-label="Chơi trò chơi">🎮 <small>Play</small></button></div>
   <div class="stage"><button class="arrow l" id="prev" aria-label="Trước">‹</button>
-   <button class="card pop" id="card">${art(it)}<div class="w">${it.L?`${it.w} is for ${it.ex}`:it.w}</div><div class="v">${it.L?'':it.v}</div>${t.fam&&!PH[it.k]?'<div class="famhint">📷 Bố mẹ: giữ ⚙️ ở trang chủ → Gắn ảnh thật, chọn ảnh người thân</div>':''}</button>
+   <button class="card pop" id="card">${art(it)}<div class="w">${it.w}</div><div class="v">${it.L?it.ex:it.v}</div>${t.fam&&!PH[it.k]?'<div class="famhint">📷 Bố mẹ: giữ ⚙️ ở trang chủ → Gắn ảnh thật, chọn ảnh người thân</div>':''}</button>
    <button class="arrow r" id="next" aria-label="Tiếp">›</button></div>
   <div class="dots">${t.items.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div>`;
  present(it);
