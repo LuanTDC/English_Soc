@@ -1,6 +1,6 @@
 // Service worker: lưu toàn bộ app vào iPad để chạy offline.
 // Khi cập nhật app, đổi số VERSION để iPad tải bản mới.
-const VERSION = 'bht-v1';
+const VERSION = 'bht-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
